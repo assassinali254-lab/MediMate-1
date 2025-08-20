@@ -26,13 +26,7 @@ export class NotificationService {
         icon: '/favicon.ico',
         badge: '/favicon.ico',
         tag: 'medication-reminder',
-        requireInteraction: true,
-        actions: [
-          {
-            action: 'mark-taken',
-            title: 'Mark Taken'
-          }
-        ]
+        requireInteraction: true
       });
 
       notification.onclick = () => {

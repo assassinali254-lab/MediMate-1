@@ -48,6 +48,8 @@ export class MemStorage implements IStorage {
       id,
       isActive: true,
       createdAt: new Date(),
+      duration: insertMedication.duration ?? null,
+      times: insertMedication.times as string[],
     };
     this.medications.set(id, medication);
     return medication;
@@ -57,7 +59,12 @@ export class MemStorage implements IStorage {
     const existing = this.medications.get(id);
     if (!existing) return undefined;
 
-    const updated: Medication = { ...existing, ...updateData };
+    const updated: Medication = { 
+      ...existing, 
+      ...updateData,
+      duration: updateData.duration !== undefined ? updateData.duration : existing.duration,
+      times: updateData.times ? updateData.times as string[] : existing.times
+    };
     this.medications.set(id, updated);
     return updated;
   }
@@ -85,6 +92,7 @@ export class MemStorage implements IStorage {
       ...insertLog,
       id,
       createdAt: new Date(),
+      takenAt: insertLog.takenAt ?? null,
     };
     this.medicationLogs.set(id, log);
     return log;
