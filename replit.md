@@ -1,6 +1,6 @@
 # Overview
 
-MediMate is a comprehensive medication management application designed to help users track their medication schedules, monitor adherence, and maintain their health routine. The application features a mobile-first design with capabilities for adding medications, tracking doses, viewing medication history, pill identification, and managing settings. Built as a full-stack web application with a React frontend and Express backend, it provides real-time medication tracking and reminder functionality.
+MediMate is a comprehensive medication management application designed to help users track their medication schedules, monitor adherence, and maintain their health routine. The application features a mobile-first design with capabilities for adding medications, tracking doses, viewing medication history, pill identification, automated missed dose detection, and managing settings. Built as a full-stack web application with a React frontend and Express backend, it provides real-time medication tracking, reminder functionality, and intelligent missed dose monitoring with both browser notifications and in-app alerts.
 
 # User Preferences
 
@@ -18,7 +18,9 @@ Key architectural decisions include:
 - Component composition pattern with reusable UI primitives
 - Custom hook pattern for business logic abstraction
 - Form validation using React Hook Form with Zod schema validation
-- Notification system integration for medication reminders
+- Comprehensive notification system with browser notifications and in-app alerts
+- Automated missed dose detection with persistent alerts and localStorage backup
+- Real-time monitoring system that checks for missed doses every 5 minutes
 
 ## Backend Architecture
 The server is built with Express.js and TypeScript, following a layered architecture pattern. The application uses a pluggable storage interface (`IStorage`) allowing for different persistence implementations - currently featuring an in-memory storage implementation with plans for database integration.
@@ -72,5 +74,22 @@ The current implementation includes a memory-based storage layer for development
 - **Date-fns**: Date manipulation and formatting utilities
 - **Wouter**: Lightweight client-side routing
 - **Replit Integration**: Development environment optimization with error overlays and cartographer plugin for enhanced debugging
+
+## Notification and Alert System
+
+The application features a comprehensive notification system designed to work across different environments:
+
+**Browser Notifications**: When supported, the app uses the Web Notifications API to send medication reminders and missed dose alerts directly to the user's desktop/mobile device.
+
+**In-App Alert System**: For environments where browser notifications aren't supported (like Replit's webview), the app falls back to an in-app alert system that displays persistent notification banners at the top of the screen.
+
+**Missed Dose Detection**: The `MissedDoseChecker` service automatically monitors for missed doses by:
+- Running background checks every 5 minutes
+- Marking doses as missed if they're 15+ minutes overdue
+- Creating medication logs for missed doses
+- Triggering both browser notifications and in-app alerts
+- Storing persistent alerts in localStorage for reliability
+
+**Alert Management**: Users can dismiss individual alerts, and the system automatically cleans up old alerts after 7 days to maintain performance.
 
 The application is designed for easy deployment on Replit with automatic database provisioning and environment configuration.

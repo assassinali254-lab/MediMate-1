@@ -1,4 +1,4 @@
-import { Download, Trash2 } from 'lucide-react';
+import { Download, Trash2, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
@@ -6,6 +6,7 @@ import { useTheme } from '@/components/theme-provider';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { useToast } from '@/hooks/use-toast';
 import { useMedications } from '@/hooks/use-medications';
+import { NotificationService } from '@/lib/notifications';
 
 export default function Settings() {
   const { theme, toggleTheme } = useTheme();
@@ -52,6 +53,7 @@ export default function Settings() {
       localStorage.removeItem('medimate-logs');
       localStorage.removeItem('medimate-notifications');
       localStorage.removeItem('medimate-missed-alerts');
+      localStorage.removeItem('medimate-browser-alerts');
       
       toast({
         title: "Data cleared",
@@ -61,6 +63,16 @@ export default function Settings() {
       // Reload the page to reset the app state
       window.location.reload();
     }
+  };
+
+  const handleTestMissedDoseAlert = () => {
+    // Test missed dose notification
+    NotificationService.showMissedDoseAlert('Test Medicine', '500mg', '12:00 PM');
+    
+    toast({
+      title: "Test alert sent",
+      description: "Check for the missed dose notification.",
+    });
   };
 
   return (
@@ -143,6 +155,23 @@ export default function Settings() {
                   </p>
                 </div>
                 <Download className="w-5 h-5 text-gray-400" />
+              </div>
+            </Button>
+
+            <Button
+              variant="outline"
+              onClick={handleTestMissedDoseAlert}
+              className="w-full justify-start h-auto p-4 border-accent text-accent hover:bg-yellow-50 dark:hover:bg-yellow-900 dark:hover:bg-opacity-10"
+              data-testid="button-test-missed-dose"
+            >
+              <div className="flex items-center justify-between w-full">
+                <div className="text-left">
+                  <p className="font-medium">Test Missed Dose Alert</p>
+                  <p className="text-sm text-yellow-600 dark:text-yellow-400">
+                    Test the notification system
+                  </p>
+                </div>
+                <Bell className="w-5 h-5 text-accent" />
               </div>
             </Button>
             

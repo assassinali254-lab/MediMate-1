@@ -6,6 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { WelcomeScreen } from "@/components/welcome-screen";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { MissedDoseAlerts } from "@/components/missed-dose-alerts";
+import { MissedDoseChecker } from "@/lib/missed-dose-checker";
+import { useEffect } from "react";
 import Home from "@/pages/home";
 import AddMedicine from "@/pages/add-medicine";
 import Identify from "@/pages/identify";
@@ -27,12 +30,25 @@ function Router() {
 }
 
 function App() {
+  useEffect(() => {
+    // Start monitoring for missed doses when app loads
+    MissedDoseChecker.startMonitoring();
+    
+    // Cleanup old alerts on app start
+    MissedDoseChecker.cleanupOldAlerts();
+    
+    return () => {
+      MissedDoseChecker.stopMonitoring();
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <TooltipProvider>
           <div className="max-w-md mx-auto bg-white dark:bg-gray-800 shadow-lg min-h-screen relative">
             <WelcomeScreen />
+            <MissedDoseAlerts />
             <Router />
             <BottomNavigation />
           </div>
